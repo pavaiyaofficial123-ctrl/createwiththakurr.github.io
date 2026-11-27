@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>CreateWithThakurr | Dukaan Ki Website Banwao</title>
+<meta name="description" content="Main Aapki Dukaan Ko Website Me Badalta Hu. No Coding, 24 Ghante Me Live, Cart + Payment Ke Saath.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000;
+    --gold: #FFB800;
+    --white: #FFFFFF;
+    --muted: #A3A3A3;
+    --card: #0B0B0B;
+    --line: #1F1F1F;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  section { padding: 80px 20px; max-width: 1100px; margin: 0 auto; }
+
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    text-align: center;
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    background: transparent;
+    transition: transform .3s, box-shadow .3s, background .3s, color .3s;
+    cursor: pointer;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,184,0,.35); }
+  .btn-gold { background: var(--gold); color: #000; }
+  .btn-gold:hover { background: #ffc933; }
+  .btn-block { display: block; width: 100%; }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    max-width: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 110px 20px 70px;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,184,0,.18), transparent 60%),
+      #000;
+  }
+  .badge {
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 26px;
+  }
+  .hero h1 {
+    font-size: clamp(2.1rem, 6.5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.12;
+    max-width: 900px;
+    margin-bottom: 20px;
+  }
+  .gold { color: var(--gold); }
+  .hero .sub {
+    color: var(--muted);
+    font-size: clamp(1rem, 2.4vw, 1.2rem);
+    margin-bottom: 36px;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+
+  /* Headings */
+  h2 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem);
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .lead { text-align: center; color: var(--muted); margin-bottom: 44px; }
+  .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .4; max-width: 1100px; margin: 0 auto; }
+
+  /* Cards */
+  .grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 26px;
+    transition: border-color .3s, transform .3s;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .thumb {
+    height: 170px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1a1400 0%, #000 60%, #2a1e00 100%);
+    border: 1px solid #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 46px;
+    margin-bottom: 20px;
+  }
+  .card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
+  .card p { color: var(--muted); font-size: 14.5px; margin-bottom: 20px; flex-grow: 1; }
+  .btn-row { display: flex; flex-direction: column; gap: 10px; }
+  .btn-row .btn { font-size: 14px; padding: 12px 18px; }
+  .tag-live {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #000;
+    background: var(--gold);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    align-self: flex-start;
+  }
+
+  /* Funnel */
+  .funnel {
+    background: linear-gradient(180deg, #0B0B0B, #000);
+    border: 1px solid var(--gold);
+    border-radius: 22px;
+    padding: 40px 26px;
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(255,184,0,.1);
+  }
+  .funnel p.sub-small { color: var(--muted); margin-bottom: 26px; }
+  .funnel form { display: flex; flex-direction: column; gap: 12px; }
+  .funnel input {
+    background: #000;
+    border: 1px solid #333;
+    color: #fff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color .3s;
+  }
+  .funnel input:focus { border-color: var(--gold); }
+  .funnel .note { color: #666; font-size: 12px; margin-top: 6px; }
+
+  /* Pricing */
+  .pricing { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); align-items: stretch; }
+  .price {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 38px 26px 28px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    transition: border-color .3s;
+  }
+  .price:hover { border-color: var(--gold); }
+  .price h3 { font-size: 1.2rem; font-weight: 700; }
+  .price .amt { font-size: 2.6rem; font-weight: 800; color: var(--gold); margin: 10px 0 4px; }
+  .price .amt small { font-size: 14px; color: var(--muted); font-weight: 500; }
+  .price ul { list-style: none; text-align: left; margin: 20px 0 26px; color: #cfcfcf; font-size: 14.5px; flex-grow: 1; }
+  .price li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .price li::before { content: "✓  "; color: var(--gold); font-weight: 700; }
+  .price.popular { border: 1.5px solid var(--gold); box-shadow: 0 0 50px rgba(255,184,0,.15); }
+  .popular-tag {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: #000;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+
+  /* Steps */
+  .steps { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .step {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px;
+  }
+  .num {
+    min-width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #000;
+    font-weight: 800;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step h3 { font-size: 1.05rem; margin-bottom: 4px; }
+  .step p { color: var(--muted); font-size: 14px; }
+
+  /* Payment */
+  .pay-box {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 36px 26px;
+    text-align: center;
+  }
+  .pay-box .btn-row { margin-top: 26px; }
+  .pay-note {
+    margin-top: 24px;
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 15px;
+    padding: 14px;
+    border: 1px dashed var(--gold);
+    border-radius: 14px;
+  }
+  .upi-id { color: var(--muted); font-size: 13px; margin-top: 16px; word-break: break-all; }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--line);
+    text-align: center;
+    padding: 46px 20px 110px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  footer .brand { color: #fff; font-weight: 800; font-size: 18px; margin-bottom: 14px; }
+  footer .brand span { color: var(--gold); }
+  .socials { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 18px 0 24px; }
+  .socials a {
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    transition: border-color .3s, color .3s;
+  }
+  .socials a:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Floating WhatsApp */
+  .wa-float {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    background: #25D366;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 13px 20px;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow: 0 8px 26px rgba(37,211,102,.35);
+    z-index: 50;
+  }
+
+  /* Entrance motion */
+  .reveal { animation: rise .9s ease both; }
+  .reveal.d1 { animation-delay: .15s; }
+  .reveal.d2 { animation-delay: .3s; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+
+  /* Small screens */
+  @media (max-width: 480px) {
+    section { padding: 60px 16px; }
+    .hero { padding-top: 96px; }
+    .thumb { height: 150px; font-size: 40px; }
+    .wa-float { right: 12px; bottom: 12px; padding: 12px 16px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="badge reveal">100% Phone Se Bana</div>
+  <h1 class="reveal d1">Main Aapki <span class="gold">Dukaan</span> Ko Website Me Badalta Hu</h1>
+  <p class="sub reveal d2">No Coding. 24 Ghante Me Live. Cart + Payment Ke Saath.</p>
+  <div class="hero-btns reveal d2">
+    <a class="btn btn-gold" href="https://wa.me/919039866976?text=Mujhe%20Apni%20Website%20Banwani%20Hai" target="_blank" rel="noopener">Apni Website Banwaye</a>
+    <a class="btn" href="#demos">Demo Dekhe</a>
+  </div>
+</header>
+
+<div class="divider"></div>
+
+<!-- REELS -->
+<section id="reels">
+  <h2>Mere <span class="gold">Viral Reels</span></h2>
+  <p class="lead">Instagram pe roz naya content.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="thumb">🎬</div>
+      <h3>Kadwa Sach Series</h3>
+      <p>Dark Psychology + Reality Check</p>
+      <a class="btn" href="https://www.instagram.com/createwiththakurr/" target="_blank" rel="noopener">Reel Dekhe</a>
+    </div>
+    <div class="card">
+      <div class="thumb">👑</div>
+      <h3>Queen Mindset Series</h3>
+      <p>Motivation For Girls</p>
+      <a class="btn" href="https://www.instagram.com/createwiththakurr/" target="_blank" rel="noopener">Reel Dekhe</a>
+    </div>
+    <div class="card">
+      <div class="thumb">🤖</div>
+      <h3>AI Tool Of The Day</h3>
+      <p>Daily AI Tools</p>
+      <a class="btn" href="https://www.instagram.com/createwiththakurr/" target="_blank" rel="noopener">Reel Dekhe</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- LIVE DEMOS -->
+<section id="demos">
+  <h2>Maine Ye <span class="gold">Websites</span> Banayi Hain</h2>
+  <p class="lead">Asli kaam. Asli dukaane. Dekh ke decide karo.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="tag-live">Live Demo</span>
+      <div class="thumb">👗</div>
+      <h3>Guddi Collection</h3>
+      <p>Clothing Store Website. 24 Ghante Me Bani.</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="#" data-demo="guddi">Live Demo Dekhe</a>
+        <a class="btn" href="https://wa.me/919039866976?text=Mujhe%20Aisi%20Website%20Chahiye" target="_blank" rel="noopener">Aisi Website Chahiye</a>
+      </div>
+    </div>
+    <div class="card">
+      <span class="tag-live">Live Demo</span>
+      <div class="thumb">💇</div>
+      <h3>Thakur Salon</h3>
+      <p>Salon Booking Website. Services + Price List.</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="#" data-demo="thakur-salon">Live Demo Dekhe</a>
+        <a class="btn" href="https://wa.me/919039866976?text=Mujhe%20Aisi%20Website%20Chahiye" target="_blank" rel="noopener">Aisi Website Chahiye</a>
+      </div>
+    </div>
+    <div class="card">
+      <span class="tag-live">Live Demo</span>
+      <div class="thumb">☕</div>
+      <h3>Cafe Demo</h3>
+      <p>Cafe Menu Website. Menu + WhatsApp Order.</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="#" data-demo="cafe">Live Demo Dekhe</a>
+        <a class="btn" href="https://wa.me/919039866976?text=Mujhe%20Aisi%20Website%20Chahiye" target="_blank" rel="noopener">Aisi Website Chahiye</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FREE PROMPT FUNNEL -->
+<section id="prompt">
+  <div class="funnel">
+    <h2 style="margin-bottom:10px;">FREE <span class="gold">AI Prompt</span> Chahiye?</h2>
+    <p class="sub-small">Wo hi prompt jisse main website banata hu</p>
+    <form id="promptForm">
+      <input type="text" id="pName" placeholder="Aapka Naam" required>
+      <input type="tel" id="pPhone" placeholder="WhatsApp Number" pattern="[0-9]{10}" inputmode="numeric" required>
+      <button type="submit" class="btn btn-gold btn-block">Prompt Bhejo</button>
+    </form>
+    <p class="note">Aapka number sirf prompt bhejne ke liye use hoga.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <h2>Apna <span class="gold">Plan</span> Chuno</h2>
+  <p class="lead">Ek baar ka kaam. Aapki dukaan hamesha online.</p>
+  <div class="pricing">
+    <div class="price">
+      <h3>Basic</h3>
+      <div class="amt">₹1999</div>
+      <ul>
+        <li>Landing Page</li>
+        <li>1 Page</li>
+        <li>WhatsApp Button</li>
+        <li>24 Hr Delivery</li>
+      </ul>
+      <a class="btn btn-block" href="https://wa.me/919039866976?text=Mujhe%20Basic%20Plan%20(%E2%82%B91999)%20Se%20Website%20Banwani%20Hai" target="_blank" rel="noopener">Is Plan Se Banwaye</a>
+    </div>
+    <div class="price popular">
+      <span class="popular-tag">Most Popular</span>
+      <h3>Standard</h3>
+      <div class="amt">₹3999</div>
+      <ul>
+        <li>Full Website</li>
+        <li>Cart</li>
+        <li>UPI Payment</li>
+        <li>WhatsApp Order</li>
+      </ul>
+      <a class="btn btn-gold btn-block" href="https://wa.me/919039866976?text=Mujhe%20Standard%20Plan%20(%E2%82%B93999)%20Se%20Website%20Banwani%20Hai" target="_blank" rel="noopener">Is Plan Se Banwaye</a>
+    </div>
+    <div class="price">
+      <h3>Premium</h3>
+      <div class="amt">₹6999</div>
+      <ul>
+        <li>Full Store</li>
+        <li>Logo</li>
+        <li>1 AI Reel Free</li>
+      </ul>
+      <a class="btn btn-block" href="https://wa.me/919039866976?text=Mujhe%20Premium%20Plan%20(%E2%82%B96999)%20Se%20Website%20Banwani%20Hai" target="_blank" rel="noopener">Is Plan Se Banwaye</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <h2>Kaam <span class="gold">Kaise</span> Hota Hai?</h2>
+  <p class="lead">Teen steps. Bas.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="num">1</div>
+      <div>
+        <h3>Details Bhejo</h3>
+        <p>WhatsApp pe apni dukaan ki details bhejo.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div>
+        <h3>Design Dekho</h3>
+        <p>Aapki website ka design aapko dikhaunga.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div>
+        <h3>Website Live + Payment</h3>
+        <p>Website live, payment setup ke saath.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PAYMENT -->
+<section id="payment">
+  <div class="pay-box">
+    <h2 style="margin-bottom:10px;">Payment <span class="gold">Kaise</span> Karein?</h2>
+    <p class="lead" style="margin-bottom:0;">Secure UPI se advance do.</p>
+    <div class="btn-row">
+      <a class="btn btn-gold btn-block" href="upi://pay?pa=9039866976@ibl&pn=CreateWithThakurr&cu=INR">UPI Se Advance Pay Karo</a>
+      <a class="btn btn-block" href="https://wa.me/919039866976?text=Mujhe%20Payment%20Ke%20Baare%20Me%20Baat%20Karni%20Hai" target="_blank" rel="noopener">WhatsApp Pe Baat Karo</a>
+    </div>
+    <p class="upi-id">UPI ID: 9039866976@ibl</p>
+    <div class="pay-note">50% Advance Pe Kaam Shuru, 50% Website Live Hone Pe</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="brand">Create<span>With</span>Thakurr</div>
+  <div class="socials">
+    <a href="https://www.instagram.com/createwiththakurr/" target="_blank" rel="noopener">Instagram: @createwiththakurr</a>
+    <a href="https://wa.me/919039866976" target="_blank" rel="noopener">WhatsApp: 9039866976</a>
+  </div>
+  <p>&copy; 2026 CreateWithThakurr. All rights reserved.</p>
+</footer>
+
+<a class="wa-float" href="https://wa.me/919039866976?text=Hi%2C%20Mujhe%20Website%20Banwani%20Hai" target="_blank" rel="noopener">WhatsApp Karo</a>
+
+<script>
+  // Free prompt funnel: opens WhatsApp with the request and the user's details
+  document.getElementById('promptForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('pName').value.trim();
+    var phone = document.getElementById('pPhone').value.trim();
+    var msg = 'Mujhe FREE AI Prompt Chahiye';
+    if (name) msg += '\nNaam: ' + name;
+    if (phone) msg += '\nNumber: ' + phone;
+    window.open('https://wa.me/919039866976?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+
+  // Demo links: replace the "#" href values with real demo URLs.
+  document.querySelectorAll('[data-demo]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (a.getAttribute('href') === '#') {
+        e.preventDefault();
+        window.open('https://wa.me/919039866976?text=' + encodeURIComponent('Mujhe ' + a.dataset.demo + ' demo ke baare me puchna hai'), '_blank', 'noopener');
+      }
+    });
+  });
+</script>
+</body>
+</html>
